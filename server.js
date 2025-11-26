@@ -1,18 +1,19 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path'); 
-const initData = require('./tienda-api/initData'); 
+const initData = require('./initData');
 const app = express();
 
 app.use(express.json());
 
 // Validar entradas de POST 
-app.post('*', (req, res, next) => {
+app.post(/(.*)/, (req, res, next) => {
     if (!req.body || Object.keys(req.body).length === 0) {
         return res.status(400).json({ mensaje: 'El cuerpo de la petición no puede estar vacío' });
     }
     next(); 
 });
+
 
 /* Crear un script de inicialización que genere automáticamente los JSON vacíos si
 no existen */
